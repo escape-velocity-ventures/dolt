@@ -10,6 +10,9 @@ on:
 
 jobs:
   fuzzer:
+    # Upstream-only: needs dolthub's AWS credentials and CORP_KUBECONFIG for
+    # eks-cluster-1. Forks have neither, so this job can never succeed there.
+    if: ${{ github.repository == 'dolthub/dolt' }}
     runs-on: ubuntu-22.04
     name: Run Fuzzer
     steps:

@@ -7,6 +7,11 @@ on:
 
 jobs:
   perf:
+    # Upstream-only: fires repository_dispatch events at dolthub's EKS benchmark
+    # infrastructure with secrets.REPO_ACCESS_TOKEN. Forks have neither the token
+    # nor the infrastructure (and Gitea has no repository_dispatch), so this job
+    # can never succeed outside dolthub/dolt.
+    if: ${{ github.repository == 'dolthub/dolt' }}
     runs-on: ubuntu-22.04
     name: Trigger Benchmark Latency, Benchmark Import, and SQL Correctness K8s Workflows
     steps:
